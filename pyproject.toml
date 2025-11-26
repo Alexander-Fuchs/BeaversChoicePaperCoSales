@@ -1,0 +1,148 @@
+[tool.black]
+line-length = 88
+target-version = ['py313']
+preview = true
+
+[tool.ruff]
+preview = true
+target-version = "py313"
+line-length = 88
+extend-include = ["*.ipynb"]
+extend-exclude = [
+    "__pycache__",
+    "*.pyc",
+    ".git",
+    ".venv",
+    "alembic"
+]
+exclude = [
+    "app/test.py",
+]
+
+lint.select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "C",   # flake8-comprehensions
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "PL",  # pylint
+    "RUF",  # Ruff-specific rules
+    "PTH",  # use pathlib
+    "SIM",  # simplify
+    "TD",   # todos
+    "ERA",  # eradicate (commenting)
+    "PGH",  # pygrep-hooks
+    "FBT",  # boolean trap
+    "A",    # flake8-builtins
+    "COM",  # flake8-commas
+    "ICN",  # import conventions
+    "PIE",  # misc lints
+    "PYI",  # typing stubs
+    "Q",    # quotes
+    "RSE",  # raise statements
+    "SLF",  # private member access
+    "INT",  # gettext
+    # "ARG",  # unused arguments
+    "DTZ",  # datetime
+    "PD",   # pandas
+    "NPY",  # numpy
+    "RET",  # return values
+    "E301", # expected 1 blank line, found 0
+]
+
+lint.ignore = [
+    "E501",      # line too long - handled by black
+    "B008",      # do not perform function calls in argument defaults
+    "COM812",    # missing trailing comma, handled by black
+    "PLR2004",   # magic numbers - too strict
+    "RET504",    # unnecessary variable assignment before return
+    "TD003",
+    "PLC0206",
+    "PLR0913",
+    "PLR0917",
+    "FBT001",
+    "FBT002",
+    "FBT003",
+    "PLC0415",
+    "ERA001",
+    "RUF027",
+    "PLR6301"
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*" = [
+    "S101",    # use of assert
+    "PLR2004", # magic numbers
+    "ARG001",  # unused function arguments
+]
+"**/__init__.py" = ["F401"]  # unused imports
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "single"
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+enable_error_code = "redundant-expr,truthy-bool,ignore-without-code,unused-awaitable"
+exclude = [
+    '^venv/',
+    '^\.venv/',
+]
+
+plugins = [
+    "numpy.typing.mypy_plugin"
+]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+reportImportCycles = true
+reportPrivateUsage = true
+reportPropertyTypeMismatch = true
+reportUnnecessaryTypeIgnoreComment = true
+reportUnusedExpression = true
+
+[tool.coverage.run]
+source = ["your_package_name"]
+branch = true
+parallel = true
+
+[tool.coverage.report]
+exclude_also = [
+    "def __repr__",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "raise AssertionError",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.coverage.html]
+directory = "coverage_html"
